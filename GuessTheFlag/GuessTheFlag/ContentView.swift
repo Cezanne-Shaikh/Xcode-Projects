@@ -7,6 +7,32 @@
 
 import SwiftUI
 
+
+//challenge 2 of part3
+struct FlagImage: View {
+    let country: String
+    
+    var body: some View{
+        Image(country).clipShape(.capsule).shadow(radius: 2)
+    }
+    
+}
+
+//challenge 3 of part3
+
+struct Title: ViewModifier{
+    func body(content: Content) -> some View {
+        content.font(.largeTitle)
+            .foregroundStyle(.yellow).fontWeight(.bold)
+    }
+}
+
+extension View{
+    func titleStyles() -> some View{
+        modifier(Title())
+    }
+}
+
 struct ContentView: View {
     @State private  var countries = ["Estonia", "France", "Germany", "Ireland", "Italy", "Nigeria", "Poland", "Spain", "UK", "Ukraine", "US"].shuffled()
     
@@ -30,8 +56,7 @@ struct ContentView: View {
             VStack{
                 Spacer()
                 Text("Guess the Flag")
-                    .font(.largeTitle.weight(.bold))
-                    .foregroundStyle(.white)
+                    .titleStyles()
                 
                 VStack(spacing: 15){
                     VStack{
@@ -42,8 +67,7 @@ struct ContentView: View {
                         flagTapped(number)
                     }
                         label:{
-                            Image(countries[number])
-                                .clipShape(.capsule).shadow(radius: 8)
+                            FlagImage(country: countries[number])
                         }
                     }
                 }.frame(maxWidth: .infinity)
